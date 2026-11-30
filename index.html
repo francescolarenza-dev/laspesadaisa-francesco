@@ -3,208 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Spesa a domicilio Viadana | La Spesa da Isa</title>
-
 <meta name="description" content="Spesa a domicilio a Viadana. Ordina alimentari freschi su WhatsApp con consegna veloce.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
-body{background:#f4f6f5;color:#222;}
-section{padding:80px 10%;}
-h2{text-align:center;margin-bottom:30px;color:#1f7a63;}
+:root {
+  --primary: #1f7a63;
+  --primary-dark: #145c4a;
+  --primary-light: #e8f5f1;
+  --bg: #f4f7f6;
+  --text: #1e293b;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 45px 0;
+}
+
+h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: var(--primary);
+}
 
 /* HEADER */
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:white;
-padding:15px 10%;
-position:sticky;
-top:0;
-box-shadow:0 2px 10px rgba(0,0,0,0.1);
-z-index:1000;
+header {
+  background: var(--white);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  z-index: 1000;
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-weight:bold;
-font-size:18px;
-color:#1f7a63;
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo img{
-height:50px;
-object-fit:contain;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--primary);
+  text-decoration: none;
 }
 
-nav ul{
-display:flex;
-gap:20px;
-list-style:none;
+.logo img {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
 }
 
-nav a{
-text-decoration:none;
-color:#1f7a63;
-font-weight:600;
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
 }
 
-.menu-toggle{display:none;font-size:26px;cursor:pointer;}
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 17px;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: var(--primary);
+}
 
 /* HERO */
-.hero{
-background:#1f7a63;
-color:white;
-text-align:center;
-padding:80px 10%;
-border-radius:0 0 30px 30px;
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 20px;
+  border-radius: 0 0 28px 28px;
 }
 
-.hero button{margin-top:15px;}
-
-/* GRID */
-.grid{
-display:flex;
-flex-wrap:wrap;
-gap:20px;
-justify-content:center;
+.hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.2;
 }
 
-/* CARD */
-.card{
-background:white;
-padding:20px;
-border-radius:15px;
-width:170px;
-text-align:center;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-transition:0.3s;
+.hero .subtitle {
+  font-size: 20px;
+  opacity: 0.95;
+  margin-bottom: 22px;
 }
 
-.card:hover{transform:translateY(-5px);}
-.card p{color:#1f7a63;font-weight:bold;}
-
-/* BUTTON */
-button{
-margin-top:10px;
-padding:10px;
-border:none;
-background:#1f7a63;
-color:white;
-border-radius:8px;
-cursor:pointer;
-font-weight:bold;
+.hero-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
 }
 
-button:hover{background:#145c4a;}
+.badge {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.btn-hero {
+  display: inline-block;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 19px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+  background: var(--primary-light);
+}
+
+/* GRIGLIA CATEGORIE E SERVIZI (COMPATTA) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.info-item {
+  background: var(--white);
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  border-left: 5px solid var(--primary);
+}
+
+.info-item span.icon {
+  font-size: 26px;
+}
+
+/* SHOP & CARRELLO AFFIANCATI SU SCHERMI GRANDI */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
 
 /* SEARCH */
-#search{
-width:100%;
-max-width:400px;
-display:block;
-margin:0 auto 30px;
-padding:10px;
-border-radius:8px;
-border:1px solid #ccc;
+#search {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  font-size: 18px;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
-/* LIST */
-.lista{
-max-width:800px;
-margin:auto;
-line-height:1.8;
+#search:focus {
+  border-color: var(--primary);
+}
+
+/* PRODOTTI GRID */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  padding: 18px 14px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-emoji {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.card h4 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.card p {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 17px;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
 }
 
 /* CARRELLO */
-.ordine{
-background:white;
-padding:20px;
-border-radius:15px;
-max-width:400px;
-margin:auto;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
+.ordine {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 90px;
+  border: 2px solid var(--primary-light);
 }
 
-.ordine li{
-display:flex;
-justify-content:space-between;
-margin-bottom:10px;
+.ordine h3 {
+  font-size: 22px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--bg);
+  padding-bottom: 10px;
 }
 
-/* MAPPA */
-.mappa{
-margin-top:30px;
-border-radius:15px;
-overflow:hidden;
+#listaCarrello {
+  list-style: none;
+  margin-bottom: 16px;
+  max-height: 280px;
+  overflow-y: auto;
 }
 
-/* WHATSAPP */
-.whatsapp{
-position:fixed;
-bottom:20px;
-right:20px;
-background:#25D366;
-color:white;
-padding:15px;
-border-radius:50%;
-text-decoration:none;
-font-size:20px;
+#listaCarrello li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-remove {
+  width: auto;
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 10px;
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.btn-remove:hover {
+  background: #fecaca;
+}
+
+.totale-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 16px 0;
+  color: var(--text);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  font-size: 18px;
+  padding: 14px;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+}
+
+/* CONTATTI & MAPPA SU 2 COLONNE */
+.contatti-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  background: var(--white);
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  align-items: center;
+}
+
+.contatti-info p {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.contatti-info a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mappa {
+  border-radius: 14px;
+  overflow: hidden;
+  height: 260px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 24px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 20px;
+}
+
+/* FLOATING WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #25D366;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* COOKIE */
-.cookie-banner{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:white;
-padding:20px;
-box-shadow:0 -2px 10px rgba(0,0,0,0.1);
-display:flex;
-justify-content:space-between;
-align-items:center;
-z-index:9999;
-flex-wrap:wrap;
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--white);
+  padding: 16px 24px;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 16px;
 }
 
-.cookie-banner p{
-margin-bottom:10px;
+.cookie-buttons {
+  display: flex;
+  gap: 10px;
 }
 
-.cookie-buttons{
-display:flex;
-gap:10px;
+.cookie-buttons button {
+  width: auto;
+  padding: 8px 18px;
+  font-size: 15px;
 }
 
-.cookie-buttons .secondary{
-background:#ccc;
-color:#000;
+.cookie-buttons .secondary {
+  background: #e2e8f0;
+  color: #1e293b;
 }
 
 /* MOBILE */
-@media(max-width:768px){
-.menu-toggle{display:block;}
-
-nav ul{
-display:none;
-flex-direction:column;
-position:absolute;
-top:60px;
-right:10%;
-background:white;
-padding:20px;
-border-radius:10px;
+@media (max-width: 900px) {
+  .shop-layout, .contatti-grid {
+    grid-template-columns: 1fr;
+  }
+  .ordine {
+    position: static;
+  }
 }
 
-nav ul.active{display:flex;}
-
-.card{width:140px;}
-.logo img{height:40px;}
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    right: 20px;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    width: 220px;
+  }
+  nav ul.active {
+    display: flex;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
@@ -212,220 +483,249 @@ nav ul.active{display:flex;}
 <body>
 
 <header>
-<div class="logo">
-<img src="https://scontent-fco2-1.xx.fbcdn.net/v/t1.6435-1/136112763_104227068297134_3438713755018764637_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=111&ccb=1-7&_nc_sid=e99d92&_nc_ohc=VjNkcR1OIjoQ7kNvwGhIlp7&_nc_oc=AdqUc46mHOx_8rPEEm_ts8FwdMsKxGJuLZiavx_A1AzLz65UwLbveZqgthdbevLJkkE&_nc_zt=24&_nc_ht=scontent-fco2-1.xx&_nc_gid=ePo4QCCRRpmn_ogoaE-Hfw&_nc_ss=7a389&oh=00_Af1etFGs0Zj05yR3gnVXsHkmblqLMhyXDwXHHEqOaj8mfA&oe=69F464BB" alt="Logo">
-<span>La Spesa da Isa</span>
-</div>
+  <div class="container">
+    <a href="#" class="logo">
+      <img src="https://scontent-fco2-1.xx.fbcdn.net/v/t1.6435-1/136112763_104227068297134_3438713755018764637_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=111&ccb=1-7&_nc_sid=e99d92&_nc_ohc=VjNkcR1OIjoQ7kNvwGhIlp7&_nc_oc=AdqUc46mHOx_8rPEEm_ts8FwdMsKxGJuLZiavx_A1AzLz65UwLbveZqgthdbevLJkkE&_nc_zt=24&_nc_ht=scontent-fco2-1.xx&_nc_gid=ePo4QCCRRpmn_ogoaE-Hfw&_nc_ss=7a389&oh=00_Af1etFGs0Zj05yR3gnVXsHkmblqLMhyXDwXHHEqOaj8mfA&oe=69F464BB" 
+           alt="Logo La Spesa da Isa" 
+           onerror="this.style.display='none'">
+      <span>🛒 La Spesa da Isa</span>
+    </a>
 
-<div class="menu-toggle">☰</div>
+    <div class="menu-toggle" aria-label="Apri menu">☰</div>
 
-<nav>
-<ul>
-<li><a href="#prodotti">Prodotti</a></li>
-<li><a href="#servizi">Servizi</a></li>
-<li><a href="#shop">Shop</a></li>
-<li><a href="#carrello">Carrello</a></li>
-<li><a href="#contatti">Contatti</a></li>
-</ul>
-</nav>
+    <nav>
+      <ul>
+        <li><a href="#prodotti">Reparti</a></li>
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#shop">Fai la Spesa</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <section class="hero">
-<h1>Spesa a domicilio a Viadana</h1>
-<p>Ordina in 1 minuto su WhatsApp</p>
-<p>🚚 Consegna locale</p>
-<p>💶 Minimo ordine €10</p>
-<p>📦 Consegna €2</p>
+  <div class="container">
+    <h1>Spesa a domicilio a Viadana</h1>
+    <p class="subtitle">Ordina in 1 minuto su WhatsApp e ricevi tutto comodamente a casa</p>
+    
+    <div class="hero-badges">
+      <span class="badge">🚚 Consegna locale</span>
+      <span class="badge">💶 Minimo ordine €10</span>
+      <span class="badge">📦 Consegna solo €2</span>
+    </div>
 
-<a href="#shop">
-<button>Fai la spesa ora</button>
-</a>
+    <a href="#shop" class="btn-hero">🛒 Fai la spesa ora</a>
+  </div>
 </section>
 
 <section id="prodotti">
-<h2>Prodotti</h2>
-<div class="lista">
-🥦 Frutta e verdura<br>
-🥩 Carne e salumi<br>
-🧀 Formaggi<br>
-🥖 Pane fresco<br>
-🥫 Alimentari<br>
-🥤 Bevande<br>
-🧴 Casa<br>
-📚 Cartoleria
-</div>
+  <div class="container">
+    <h2>I Nostri Reparti</h2>
+    <div class="info-grid">
+      <div class="info-item"><span class="icon">🥦</span> Frutta e verdura</div>
+      <div class="info-item"><span class="icon">🥩</span> Carne e salumi</div>
+      <div class="info-item"><span class="icon">🧀</span> Formaggi</div>
+      <div class="info-item"><span class="icon">🥖</span> Pane fresco</div>
+      <div class="info-item"><span class="icon">🥫</span> Alimentari</div>
+      <div class="info-item"><span class="icon">🥤</span> Bevande</div>
+      <div class="info-item"><span class="icon">🧴</span> Prodotti Casa</div>
+      <div class="info-item"><span class="icon">📚</span> Cartoleria</div>
+    </div>
+  </div>
 </section>
 
-<section id="servizi">
-<h2>Servizi</h2>
-<div class="lista">
-🚚 Spesa a domicilio<br>
-📦 Prenotazioni<br>
-💳 Pagamenti bollette<br>
-🎁 Cesti regalo<br>
-🏪 Forniture Ho.Re.Ca<br>
-💰 Tessera fedeltà
-</div>
+<section id="servizi" style="padding-top: 10px;">
+  <div class="container">
+    <h2>I Nostri Servizi</h2>
+    <div class="info-grid">
+      <div class="info-item"><span class="icon">🚚</span> Spesa a domicilio</div>
+      <div class="info-item"><span class="icon">📦</span> Prenotazioni</div>
+      <div class="info-item"><span class="icon">💳</span> Pagamenti bollette</div>
+      <div class="info-item"><span class="icon">🎁</span> Cesti regalo</div>
+      <div class="info-item"><span class="icon">🏪</span> Forniture Ho.Re.Ca</div>
+      <div class="info-item"><span class="icon">💰</span> Tessera fedeltà</div>
+    </div>
+  </div>
 </section>
 
 <section id="shop">
-<h2>Shop</h2>
+  <div class="container">
+    <h2>Scegli i tuoi prodotti</h2>
+    
+    <div class="shop-layout">
+      <div>
+        <input type="text" id="search" placeholder="🔍 Cerca un prodotto (es. Mele, Pane, Latte)..." onkeyup="searchProduct()">
+        <div class="products-grid" id="products"></div>
+      </div>
 
-<input type="text" id="search" placeholder="Cerca prodotto..." onkeyup="searchProduct()">
-
-<div class="grid" id="products"></div>
-</section>
-
-<section id="carrello">
-<h2>Carrello</h2>
-
-<div class="ordine">
-<ul id="listaCarrello"></ul>
-<h3>Totale: €<span id="totale">0</span></h3>
-<button onclick="checkout()">Ordina su WhatsApp</button>
-</div>
+      <div class="ordine" id="carrello">
+        <h3>🛒 Il tuo Carrello</h3>
+        <ul id="listaCarrello">
+          <li style="color:#64748b; font-weight:400;">Il carrello è vuoto</li>
+        </ul>
+        <div class="totale-box">
+          <span>Totale:</span>
+          <span>€<span id="totale">0.00</span></span>
+        </div>
+        <button class="btn-whatsapp" onclick="checkout()">📲 Ordina su WhatsApp</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="contatti">
-<h2>Contatti</h2>
-<p>Orari: Lun-Sab 7:30 - 19:30</p>
-<p>Email: laspesadaisa@gmail.com</p>
-<p>Telefono: 333 247 2741</p>
-<p>Indirizzo: Via della Tesa 70, Viadana</p>
+  <div class="container">
+    <h2>Orari e Contatti</h2>
+    <div class="contatti-grid">
+      <div class="contatti-info">
+        <p><strong>🕒 Orari:</strong> Lun - Sab 7:30 - 19:30</p>
+        <p><strong>📞 Telefono:</strong> <a href="tel:+393332472741">333 247 2741</a></p>
+        <p><strong>✉️ Email:</strong> <a href="mailto:laspesadaisa@gmail.com">laspesadaisa@gmail.com</a></p>
+        <p><strong>📍 Indirizzo:</strong> Via della Tesa 70, Viadana (MN)</p>
+      </div>
 
-<div class="mappa">
-<iframe src="https://www.google.com/maps?q=Via+della+Tesa+70&output=embed"
-width="100%" height="300" style="border:0;" loading="lazy"></iframe>
-</div>
+      <div class="mappa">
+        <iframe src="https://www.google.com/maps?q=Via+della+Tesa+70,+Viadana&output=embed"
+        width="100%" height="100%" style="border:0;" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
 </section>
 
-<footer style="text-align:center;padding:20px;background:white;">
-© 2026 La Spesa da Isa
+<footer>
+  © 2026 La Spesa da Isa — Via della Tesa 70, Viadana
 </footer>
 
-<a href="https://wa.me/393XXXXXXXXX" class="whatsapp">💬</a>
+<a href="https://wa.me/393332472741" target="_blank" class="whatsapp-float">
+  💬 Scrivici
+</a>
 
-<!-- COOKIE -->
 <div id="cookieBanner" class="cookie-banner">
-<p>
-Questo sito utilizza cookie per migliorare la tua esperienza.
-<a href="#">Privacy Policy</a>
-</p>
-
-<div class="cookie-buttons">
-<button onclick="closeCookies()">Accetta</button>
-<button class="secondary" onclick="closeCookies()">Rifiuta</button>
-</div>
+  <p>Questo sito utilizza cookie tecnici per salvare il tuo carrello. <a href="#">Privacy Policy</a></p>
+  <div class="cookie-buttons">
+    <button onclick="closeCookies()">Accetta</button>
+    <button class="secondary" onclick="closeCookies()">Chiudi</button>
+  </div>
 </div>
 
 <script>
+const NUMERO_WHATSAPP = "393332472741";
 
-/* MENU */
-document.querySelector(".menu-toggle").onclick=()=>{
-document.querySelector("nav ul").classList.toggle("active");
+/* MENU MOBILE */
+document.querySelector(".menu-toggle").onclick = () => {
+  document.querySelector("nav ul").classList.toggle("active");
 };
 
-/* PRODOTTI */
+/* PRODOTTI CON EMOJI */
 const prodotti = [
-["Mele",2],["Banane",1.8],["Arance",2.2],
-["Pane",1.5],["Latte",1.4],["Formaggio",3],
-["Pasta",1],["Riso",1.5],["Olio",5]
+  ["Mele", 2.00, "🍎"],
+  ["Banane", 1.80, "🍌"],
+  ["Arance", 2.20, "🍊"],
+  ["Pane", 1.50, "🥖"],
+  ["Latte", 1.40, "🥛"],
+  ["Formaggio", 3.00, "🧀"],
+  ["Pasta", 1.00, "🍝"],
+  ["Riso", 1.50, "🍚"],
+  ["Olio", 5.00, "🫒"]
 ];
 
 const container = document.getElementById("products");
 
-prodotti.forEach(p=>{
-container.innerHTML += `
-<div class="card">
-<h4>${p[0]}</h4>
-<p>€${p[1]}</p>
-<button onclick="addToCart('${p[0]}',${p[1]})">Aggiungi</button>
-</div>
-`;
+prodotti.forEach(p => {
+  container.innerHTML += `
+    <div class="card">
+      <div>
+        <div class="card-emoji">${p[2]}</div>
+        <h4>${p[0]}</h4>
+        <p>€${p[1].toFixed(2)}</p>
+      </div>
+      <button onclick="addToCart('${p[0]}', ${p[1]})">+ Aggiungi</button>
+    </div>
+  `;
 });
 
 /* CARRELLO */
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-function addToCart(nome, prezzo){
-let item = cart.find(p => p.nome === nome);
-
-if(item){ item.qty++; }
-else{ cart.push({nome, prezzo, qty:1}); }
-
-saveCart();
-updateCart();
+function addToCart(nome, prezzo) {
+  let item = cart.find(p => p.nome === nome);
+  if (item) { item.qty++; }
+  else { cart.push({ nome, prezzo, qty: 1 }); }
+  saveCart();
+  updateCart();
 }
 
-function removeItem(i){
-cart.splice(i,1);
-saveCart();
-updateCart();
+function removeItem(i) {
+  cart.splice(i, 1);
+  saveCart();
+  updateCart();
 }
 
-function updateCart(){
-let lista=document.getElementById("listaCarrello");
-lista.innerHTML="";
-let totale=0;
+function updateCart() {
+  let lista = document.getElementById("listaCarrello");
+  lista.innerHTML = "";
+  let totale = 0;
 
-cart.forEach((item,i)=>{
-totale += item.prezzo * item.qty;
+  if (cart.length === 0) {
+    lista.innerHTML = '<li style="color:#64748b; font-weight:400;">Il carrello è vuoto</li>';
+  }
 
-lista.innerHTML += `
-<li>
-${item.nome} x${item.qty} - €${(item.prezzo*item.qty).toFixed(2)}
-<button onclick="removeItem(${i})">❌</button>
-</li>
-`;
-});
+  cart.forEach((item, i) => {
+    totale += item.prezzo * item.qty;
+    lista.innerHTML += `
+      <li>
+        <span>${item.nome} <strong>x${item.qty}</strong></span>
+        <span>
+          €${(item.prezzo * item.qty).toFixed(2)}
+          <button class="btn-remove" onclick="removeItem(${i})">✕</button>
+        </span>
+      </li>
+    `;
+  });
 
-document.getElementById("totale").textContent=totale.toFixed(2);
+  document.getElementById("totale").textContent = totale.toFixed(2);
 }
 
-function saveCart(){
-localStorage.setItem("cart", JSON.stringify(cart));
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-/* SEARCH */
-function searchProduct(){
-let input=document.getElementById("search").value.toLowerCase();
-let cards=document.querySelectorAll(".card");
-
-cards.forEach(c=>{
-c.style.display = c.innerText.toLowerCase().includes(input) ? "block":"none";
-});
+/* RICERCA */
+function searchProduct() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(input) ? "flex" : "none";
+  });
 }
 
-/* CHECKOUT */
-function checkout(){
+/* CHECKOUT WHATSAPP */
+function checkout() {
+  if (cart.length === 0) {
+    alert("Il carrello è vuoto! Aggiungi qualche prodotto prima di ordinare.");
+    return;
+  }
 
-if(cart.length===0){
-alert("Carrello vuoto!");
-return;
-}
+  let msg = "🛒 *Ordine La Spesa da Isa*%0A%0A";
+  let totale = 0;
 
-let msg="🛒 *Ordine La Spesa da Isa*%0A%0A";
-let totale=0;
+  cart.forEach(item => {
+    totale += item.prezzo * item.qty;
+    msg += `• ${item.nome} x${item.qty} - €${(item.prezzo * item.qty).toFixed(2)}%0A`;
+  });
 
-cart.forEach(item=>{
-totale += item.prezzo*item.qty;
-msg+=`${item.nome} x${item.qty} - €${(item.prezzo*item.qty).toFixed(2)}%0A`;
-});
-
-msg+=`%0ATotale: €${totale.toFixed(2)}`;
-
-window.open(`https://wa.me/393XXXXXXXXX?text=${msg}`);
+  msg += `%0A*Totale: €${totale.toFixed(2)}*`;
+  window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${msg}`, "_blank");
 }
 
 /* COOKIE */
-function closeCookies(){
-document.getElementById("cookieBanner").style.display="none";
+function closeCookies() {
+  document.getElementById("cookieBanner").style.display = "none";
 }
 
 updateCart();
-
 </script>
 
 </body>
 </html>
-
